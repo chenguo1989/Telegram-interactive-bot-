@@ -1,0 +1,29 @@
+# 智能分诊：按关键词给会话打标签并调整优先级（high > normal > low）
+triage:
+  rules:
+    - keywords: ["urgent", "紧急", "投诉", "无法登录", "宕机", "down"]
+      category: incident
+      priority: high
+      alert: true
+    - keywords: ["价格", "报价", "购买", "合作", "demo"]
+      category: sales
+      priority: normal
+    - keywords: ["谢谢", "感谢", "已解决"]
+      category: feedback
+      priority: low
+
+# 快捷回复模板（管理员在话题内发送 !模板名）
+templates:
+  greeting: "您好，我是客服，已收到您的问题，正在为您处理。"
+  wait: "请稍等，我们正在排查，有进展会第一时间通知您。"
+  resolved: "问题已处理完毕，如还有疑问请继续留言。"
+
+# 脱敏规则（转发到管理群前替换）
+redaction:
+  patterns:
+    - name: api_key
+      regex: "(?i)(api[_-]?key|token|secret)[\\s:=]+[\"']?([A-Za-z0-9_\\-]{16,})"
+      replacement: "\\1=***REDACTED***"
+    - name: credit_card
+      regex: "\\b(\\d{4}[\\s-]?){3}\\d{4}\\b"
+      replacement: "****-****-****-****"
