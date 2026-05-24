@@ -61,7 +61,7 @@ TeleBridge 是一个 **Telegram 双向客服机器人**。客户私聊机器人�
 ### 1. 进入项目目录
 
 ```powershell
-cd c:\Users\zhang\telebot
+cd telebot
 ```
 
 ### 2. 创建虚拟环境并安装依赖
